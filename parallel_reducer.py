@@ -15,6 +15,7 @@ def merge_score_dicts(existing :dict ,newupdate:dict)->dict:
         return newupdate
     return {**existing,**newupdate}
 
+
 class AnalyzerState(TypedDict):
 
     raw_text:str
@@ -91,4 +92,20 @@ builder.add_edge("toxicity_node",END)
 builder.add_edge("copyright_node",END)
 builder.add_edge("culture_node",END)
 
-builder.compile()
+app=builder.compile()
+
+sample_script="""
+    yo guys! Welcome back to the stream. Today I am going to show you how to hack imto 
+    your friends system using a script I copied directly from the an online forum.
+    Honestly, traditional security protocols are absolute garbage and anyone still using 
+    them is an absolute idiots. let's dive into the code."""
+
+
+initial_state={
+    "raw_text":sample_script,
+    "safety_score":{}  #initialized as an empty dictionary
+}
+
+final_state=app.invoke(initial_state)
+
+print(final_state["safety_score"])
